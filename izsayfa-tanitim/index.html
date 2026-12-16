@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İzSayfa: Dizi, Film ve Kitap Takip Uygulaması</title>
+<meta name="description" content="Dizileri sezon ve bölüm bölüm, filmleri ve kitapları tek listede takip et. 10 üzerinden puanla, not al, Keşfet ile ne izleyeceğini bul. Android ve tarayıcıda Türkçe.">
+<link rel="canonical" href="https://kamuzalabs.github.io/izsayfa-tanitim/">
+<meta name="theme-color" content="#1d1a3b">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="İzSayfa: Dizi, Film ve Kitap Takip">
+<meta property="og:description" content="Hangi bölümde kaldığını, kaç puan verdiğini ve sırada ne olduğunu tek yerde tut.">
+<meta property="og:url" content="https://kamuzalabs.github.io/izsayfa-tanitim/">
+<meta property="og:image" content="https://kamuzalabs.github.io/izsayfa-tanitim/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1a3b'/%3E%3Crect x='14' y='12' width='36' height='42' rx='3' fill='%23eef1ec'/%3E%3Cpath d='M20 24h24M20 32h24M20 40h14' stroke='%23a9d4d9' stroke-width='3'/%3E%3Ccircle cx='44' cy='44' r='9' fill='none' stroke='%23d6336c' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "İzSayfa",
+  "alternateName": "İzSayfa: Dizi Film Kitap Takip",
+  "description": "Dizi, film ve kitap takibi: sezon ve bölüm ilerlemesi, 10 üzerinden puan, notlar, kişisel öneriler ve Google ile senkron.",
+  "operatingSystem": "ANDROID",
+  "applicationCategory": "EntertainmentApplication",
+  "inLanguage": "tr",
+  "url": "https://kamuzalabs.github.io/izsayfa-tanitim/",
+  "installUrl": "https://play.google.com/store/apps/details?id=io.github.pazer01.izsayfa",
+  "author": {"@type": "Organization", "name": "Kamuza"},
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "İzSayfa'yı kullanmak için giriş yapmam gerekiyor mu?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Listeni girişsiz tutabilirsin. Başlık arama, afişler ve cihazlar arası senkron için Google hesabınla giriş yapman gerekir."}},
+    {"@type": "Question", "name": "Telefonumu değiştirirsem listem kaybolur mu?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Google ile giriş yaptıysan listen yeni telefonda da gelir. Ayrıca listeni istediğin zaman yedek dosyası olarak dışa aktarabilirsin."}},
+    {"@type": "Question", "name": "iPhone'da ya da bilgisayarda kullanabilir miyim?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Evet. İzSayfa tarayıcıda da çalışır; kamuzalabs.github.io/izsayfa adresini açıp aynı hesapla giriş yapman yeterli."}},
+    {"@type": "Question", "name": "Film ve dizi bilgileri nereden geliyor?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Başlık, afiş ve tür bilgileri TMDB'den gelir. İzSayfa TMDB API'sini kullanır ancak TMDB tarafından onaylanmamıştır."}}
+  ]
+}
+</script>
+<style>
+:root{
+  --gece:#1d1a3b; --gece-2:#272350; --kagit:#eef1ec; --cizgi:#a9d4d9;
+  --muhur:#d6336c; --altin:#f0b93a; --murekkep:#22223b; --sis:#c9c6e6;
+  --sans:"Archivo",system-ui,sans-serif; --daktilo:"Courier Prime",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;background:var(--gece);color:#f4f3fb;font-family:var(--sans);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--altin);outline-offset:3px;border-radius:4px}
+.kap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* Üst */
+.ust{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.marka{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:110%;font-size:1.25rem;text-decoration:none}
+.marka svg{width:34px;height:34px}
+.ust nav a{color:var(--sis);text-decoration:none;margin-left:22px;font-size:.95rem}
+.ust nav a:hover{color:#fff}
+
+/* Giriş */
+.giris{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:40px 0 96px}
+h1{font-stretch:125%;font-weight:850;font-size:clamp(2.3rem,4.6vw,3.7rem);line-height:.98;letter-spacing:-.02em;margin:0 0 24px}
+.giris p.ozet{color:var(--sis);font-size:1.2rem;max-width:34ch;margin:0 0 32px}
+.dugmeler{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem}
+.btn-play{background:var(--kagit);color:var(--murekkep)}
+.btn-play:hover{background:#fff}
+.btn-play svg{width:20px;height:20px}
+.btn-web{color:var(--kagit);border:2px solid #4a4580}
+.btn-web:hover{border-color:var(--sis)}
+.dip-not{margin-top:18px;color:#9d99c9;font-size:.9rem}
+
+/* Fiş destesi: sayfanın akılda kalan öğesi */
+.deste{position:relative;height:520px}
+.fis{position:absolute;width:min(380px,92%);background:var(--kagit);color:var(--murekkep);border-radius:6px 6px 10px 10px;
+  padding:46px 26px 24px;font-family:var(--daktilo);font-size:1rem;line-height:32px;
+  background-image:linear-gradient(transparent 31px,var(--cizgi) 31px,var(--cizgi) 32px);background-size:100% 32px;background-position:0 46px;
+  box-shadow:0 24px 40px -18px rgba(5,3,30,.7)}
+.fis::before{content:"";position:absolute;left:0;right:0;top:0;height:46px;background:var(--kagit);border-radius:6px 6px 0 0;border-bottom:2px solid var(--muhur)}
+.fis .sekme{position:absolute;top:-22px;padding:2px 14px 4px;border-radius:6px 6px 0 0;font-family:var(--sans);font-weight:800;font-stretch:115%;font-size:.85rem;color:var(--murekkep)}
+.fis .baslik{position:relative;top:-40px;margin-bottom:-32px;font-weight:700;font-size:1.15rem;z-index:1}
+.fis .satir{display:flex;justify-content:space-between;gap:12px}
+.fis-1{left:0;top:30px;transform:rotate(-5deg)}
+.fis-1 .sekme{left:20px;background:var(--cizgi)}
+.fis-2{left:16%;top:175px;transform:rotate(3deg)}
+.fis-2 .sekme{left:120px;background:var(--altin)}
+.fis-3{left:6%;top:320px;transform:rotate(-1.5deg)}
+.fis-3 .sekme{left:230px;background:#f3a6bf}
+.bolumler{display:flex;gap:5px;align-items:center;height:32px}
+.bolumler i{width:16px;height:16px;border:2px solid var(--murekkep);border-radius:3px}
+.bolumler i.izlendi{background:var(--murekkep)}
+.muhur{position:absolute;right:20px;bottom:-14px;width:92px;height:92px;border:4px double var(--muhur);border-radius:50%;
+  display:grid;place-items:center;text-align:center;color:var(--muhur);font-family:var(--sans);font-weight:900;font-stretch:120%;
+  line-height:1;transform:rotate(-14deg);opacity:.92;background:rgba(238,241,236,.6)}
+.muhur b{display:block;font-size:2rem}
+.muhur span{font-size:.72rem;font-weight:700}
+@media (prefers-reduced-motion:no-preference){
+  .fis{animation:dus .7s cubic-bezier(.2,.8,.2,1) both}
+  .fis-2{animation-delay:.12s}.fis-3{animation-delay:.24s}
+  .muhur{animation:bas .35s .85s cubic-bezier(.3,1.6,.5,1) both}
+  @keyframes dus{from{opacity:0;translate:0 -40px}}
+  @keyframes bas{from{opacity:0;scale:1.8}}
+}
+
+/* Bölümler */
+section{padding:88px 0}
+h2{font-stretch:120%;font-weight:800;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.05;letter-spacing:-.01em;margin:0 0 16px;max-width:22ch}
+.giris-metni{color:var(--sis);max-width:56ch;margin:0 0 40px}
+
+.defter{background:var(--kagit);color:var(--murekkep);border-radius:10px;padding:8px 0;
+  background-image:linear-gradient(90deg,transparent 88px,#f3a6bf 88px,#f3a6bf 90px,transparent 90px)}
+.kayit{display:grid;grid-template-columns:88px 1fr;gap:0;border-bottom:1px solid var(--cizgi)}
+.kayit:last-child{border-bottom:0}
+.kayit .tur{padding:26px 0 0 22px;font-family:var(--daktilo);font-weight:700;font-size:.95rem}
+.kayit div{padding:24px 28px 26px 26px}
+.kayit h3{margin:0 0 6px;font-stretch:112%;font-weight:800;font-size:1.3rem}
+.kayit p{margin:0;max-width:60ch;color:#45456a}
+
+.kesfet{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.oneri-listesi{list-style:none;margin:0;padding:0}
+.oneri-listesi li{padding:18px 0;border-top:1px solid #3d3870}
+.oneri-listesi li:last-child{border-bottom:1px solid #3d3870}
+.oneri-listesi strong{display:block;font-stretch:110%;font-size:1.1rem}
+.oneri-listesi span{color:var(--sis)}
+
+.ekranlar{display:flex;gap:22px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
+.ekranlar figure{margin:0;flex:0 0 220px;scroll-snap-align:start}
+.ekranlar img{width:100%;border-radius:18px;border:6px solid #0f0d26;display:block}
+.ekranlar figcaption{margin-top:10px;color:var(--sis);font-size:.95rem}
+
+.sss details{border-top:1px solid #3d3870;padding:4px 0}
+.sss details:last-of-type{border-bottom:1px solid #3d3870}
+.sss summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font-weight:700;font-stretch:108%;font-size:1.15rem;position:relative}
+.sss summary::-webkit-details-marker{display:none}
+.sss summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:1.6rem;color:var(--altin);transition:rotate .2s}
+.sss details[open] summary::after{rotate:45deg}
+.sss details p{margin:0 0 20px;color:var(--sis);max-width:62ch}
+
+.son-cagri{text-align:left;background:var(--gece-2);border-radius:14px;padding:56px 48px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.son-cagri h2{margin:0}
+
+footer{padding:48px 0 64px;color:#9d99c9;font-size:.92rem}
+footer .kap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer p{margin:0;max-width:60ch}
+footer a{color:var(--sis)}
+
+@media (max-width:860px){
+  .giris{grid-template-columns:1fr;padding-bottom:40px}
+  .deste{height:500px;max-width:420px}
+  .fis{width:82%}
+  .kesfet{grid-template-columns:1fr;gap:24px}
+  .ust nav a:not(:last-child){display:none}
+  section{padding:64px 0}
+  .son-cagri{padding:36px 26px}
+}
+@media (max-width:480px){
+  .kayit{grid-template-columns:1fr}
+  .defter{background-image:none}
+  .kayit .tur{padding:20px 22px 0}
+  .kayit div{padding:6px 22px 22px}
+}
+</style>
+</head>
+<body>
+<div class="kap">
+  <header class="ust">
+    <a class="marka" href="./" aria-label="İzSayfa ana sayfa">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#272350"/><rect x="14" y="12" width="36" height="42" rx="3" fill="#eef1ec"/><path d="M20 24h24M20 32h24M20 40h14" stroke="#a9d4d9" stroke-width="3"/><circle cx="44" cy="44" r="9" fill="none" stroke="#d6336c" stroke-width="3"/></svg>
+      İzSayfa
+    </a>
+    <nav>
+      <a href="#neler">Neler var</a>
+      <a href="#kesfet">Keşfet</a>
+      <a href="#sss">Sorular</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="giris">
+      <div>
+        <h1>Kaldığın bölüm, verdiğin puan, sıradaki kitap.</h1>
+        <p class="ozet">İzSayfa; dizileri bölüm bölüm, filmleri ve kitapları tek tek kaydettiğin kişisel defterin.</p>
+        <div class="dugmeler">
+          <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=io.github.pazer01.izsayfa&amp;referrer=utm_source%3Dtanitim-sayfasi%26utm_medium%3Dweb">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.5v19a1 1 0 0 0 1.5.86l16-9.5a1 1 0 0 0 0-1.72l-16-9.5A1 1 0 0 0 4 2.5Z"/></svg>
+            Google Play'den indir
+          </a>
+          <a class="btn btn-web" href="https://kamuzalabs.github.io/izsayfa/">Tarayıcıda aç</a>
+        </div>
+        <p class="dip-not">Android'de uygulama olarak, iPhone ve bilgisayarda tarayıcıdan.</p>
+      </div>
+
+      <div class="deste" aria-hidden="true">
+        <div class="fis fis-1">
+          <span class="sekme">Film</span>
+          <div class="baslik">Yıldızlararası</div>
+          <div class="satir"><span>İzlendi</span><span>14.11</span></div>
+          <div class="satir"><span>Not: Sinemada tekrar</span></div>
+        </div>
+        <div class="fis fis-2">
+          <span class="sekme">Kitap</span>
+          <div class="baslik">Kürk Mantolu Madonna</div>
+          <div class="satir"><span>Okunuyor</span><span>s. 112</span></div>
+          <div class="satir"><span>Sabahattin Ali</span></div>
+        </div>
+        <div class="fis fis-3">
+          <span class="sekme">Dizi</span>
+          <div class="baslik">Severance</div>
+          <div class="satir"><span>2. sezon</span><span>5/10</span></div>
+          <div class="bolumler"><i class="izlendi"></i><i class="izlendi"></i><i class="izlendi"></i><i class="izlendi"></i><i class="izlendi"></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="satir"><span>Puan</span><span></span></div>
+          <div class="muhur"><div><b>9</b><span>/ 10</span></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<section id="neler">
+  <div class="kap">
+    <h2>Ne izlediğini, ne okuduğunu unutma</h2>
+    <p class="giris-metni">Bir diziye ara verdiğinde, bir kitabı yarıda bıraktığında ya da biri sana film önerdiğinde not alacağın tek yer.</p>
+    <div class="defter">
+      <div class="kayit"><span class="tur">Dizi</span><div><h3>Sezon ve bölüm takibi</h3><p>Her dizide hangi sezonda ve hangi bölümde kaldığını işaretle. Aylar sonra döndüğünde nereden devam edeceğini bilirsin.</p></div></div>
+      <div class="kayit"><span class="tur">Film</span><div><h3>İzlediklerin ve izleyeceklerin</h3><p>Başlığı ara, afişiyle birlikte listene ekle. Aramada listende olanlar işaretli görünür, aynı filmi iki kez eklemezsin.</p></div></div>
+      <div class="kayit"><span class="tur">Kitap</span><div><h3>Okuma listesi</h3><p>Okuduğun ve okumak istediğin kitapları aynı düzende tut, sevdiğin yazarların diğer kitaplarını bul.</p></div></div>
+      <div class="kayit"><span class="tur">Puan</span><div><h3>10 üzerinden puan ve notlar</h3><p>Her içeriğe puan ver, aklında kalanları yaz: bir replik, bir alıntı, kimin önerdiği.</p></div></div>
+      <div class="kayit"><span class="tur">Liste</span><div><h3>İstediğin gibi düzenle</h3><p>Listeyi sırala, bir kaydı tek dokunuşla en sona at, birden fazla kaydı seçip toplu düzenle.</p></div></div>
+      <div class="kayit"><span class="tur">Yedek</span><div><h3>Telefonda ve bilgisayarda aynı liste</h3><p>Google hesabınla giriş yapınca listen cihazların arasında senkronlanır. İstediğin zaman yedek dosyası olarak dışa aktar.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="kesfet">
+  <div class="kap kesfet">
+    <div>
+      <h2>Bu akşam ne izlesem?</h2>
+      <p class="giris-metni">Keşfet sekmesi, senin puanlarına bakarak öneri getirir. Ne kadar çok puanlarsan öneriler o kadar sana göre olur.</p>
+    </div>
+    <ul class="oneri-listesi">
+      <li><strong>Sana göre</strong><span>8 ve üstü puan verdiklerine benzeyen dizi ve filmler.</span></li>
+      <li><strong>Bu hafta popüler</strong><span>Haftanın en çok konuşulan dizi ve filmleri.</span></li>
+      <li><strong>Vizyonda</strong><span>Şu an sinemalarda gösterilen filmler.</span></li>
+      <li><strong>Türe göre</strong><span>Bilim kurgu, dram, komedi; istediğin türü seç.</span></li>
+      <li><strong>Yazara göre</strong><span>Sevdiğin yazarların okumadığın kitapları.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="ekranlar" hidden>
+  <div class="kap">
+    <h2>Uygulamadan görüntüler</h2>
+    <div class="ekranlar">
+      <figure><img src="ekran-1.png" alt="Dizi ilerleme ekranı" loading="lazy" width="1080" height="1920"><figcaption>Hangi bölümde kaldığını gör</figcaption></figure>
+      <figure><img src="ekran-2.png" alt="Keşfet sekmesi" loading="lazy" width="1080" height="1920"><figcaption>Puanlarına göre öneriler</figcaption></figure>
+      <figure><img src="ekran-3.png" alt="Ana liste" loading="lazy" width="1080" height="1920"><figcaption>Film, dizi, kitap tek listede</figcaption></figure>
+      <figure><img src="ekran-4.png" alt="Puan ve not ekranı" loading="lazy" width="1080" height="1920"><figcaption>Puanla, not al</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="sss" class="sss">
+  <div class="kap">
+    <h2>Sık sorulanlar</h2>
+    <details><summary>Giriş yapmam gerekiyor mu?</summary><p>Listeni girişsiz tutabilirsin. Başlık arama, afişler ve cihazlar arası senkron için Google hesabınla giriş yapman gerekir.</p></details>
+    <details><summary>Telefonumu değiştirirsem listem kaybolur mu?</summary><p>Google ile giriş yaptıysan listen yeni telefonda da gelir. Ayrıca listeni istediğin zaman yedek dosyası olarak dışa aktarabilirsin.</p></details>
+    <details><summary>iPhone'da ya da bilgisayarda kullanabilir miyim?</summary><p>Evet. İzSayfa tarayıcıda da çalışır. <a href="https://kamuzalabs.github.io/izsayfa/">kamuzalabs.github.io/izsayfa</a> adresini açıp aynı hesapla giriş yapman yeterli.</p></details>
+    <details><summary>Film ve dizi bilgileri nereden geliyor?</summary><p>Başlık, afiş ve tür bilgileri TMDB'den gelir. İzSayfa TMDB API'sini kullanır ancak TMDB tarafından onaylanmamıştır.</p></details>
+    <details><summary>Verilerimi nasıl silerim?</summary><p>Ayrıntılar <a href="https://kamuzalabs.github.io/izsayfa/gizlilik.html">gizlilik politikasında</a>. Sorun olursa <a href="mailto:izsayfa@proton.me">izsayfa@proton.me</a> adresine yaz.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="kap">
+    <div class="son-cagri">
+      <h2>Listeni bugün başlat</h2>
+      <div class="dugmeler">
+        <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=io.github.pazer01.izsayfa&amp;referrer=utm_source%3Dtanitim-sayfasi%26utm_medium%3Dweb">Google Play'den indir</a>
+        <a class="btn btn-web" href="https://kamuzalabs.github.io/izsayfa/">Tarayıcıda aç</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="kap">
+    <p>İzSayfa, Kamuza tarafından geliştirilir. Bu uygulama TMDB API'sini kullanır ancak TMDB tarafından onaylanmamış veya sertifikalandırılmamıştır.</p>
+    <p><a href="https://kamuzalabs.github.io/izsayfa/gizlilik.html">Gizlilik</a> &nbsp; <a href="mailto:izsayfa@proton.me">izsayfa@proton.me</a></p>
+  </div>
+</footer>
+
+<script>
+// Ekran görüntüleri yüklendiyse bölümü göster; eksik olanları gizle.
+(function(){
+  var sec=document.getElementById('ekranlar'), imgs=sec.querySelectorAll('img'), ok=0, done=0;
+  imgs.forEach(function(img){
+    function fin(good){ if(!good) img.closest('figure').remove(); else ok++; if(++done===imgs.length && ok>0) sec.hidden=false; }
+    if(img.complete && img.naturalWidth) fin(true);
+    else { img.loading='eager'; img.addEventListener('load',function(){fin(true)}); img.addEventListener('error',function(){fin(false)}); }
+  });
+})();
+</script>
+</body>
+</html>
